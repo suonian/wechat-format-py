@@ -34,9 +34,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/your-name/wechat-format-py"
-Source = "https://github.com/your-name/wechat-format-py"
-Issues = "https://github.com/your-name/wechat-format-py/issues"
+Homepage = "https://github.com/suonian/wechat-format-py"
+Source = "https://github.com/suonian/wechat-format-py"
+Issues = "https://github.com/suonian/wechat-format-py/issues"
 
 [project.optional-dependencies]
 pdf = ["weasyprint>=62.0"]
