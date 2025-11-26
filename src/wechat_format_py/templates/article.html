@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <style>
+      {{style}}
+    </style>
+  </head>
+  <body class="wx-body">
+    <header class="wx-header">
+      <p class="wx-platform">发布平台：{{platform}}</p>
+      <h1>{{title}}</h1>
+      {% if summary %}
+      <p class="wx-summary">{{summary}}</p>
+      {% endif %}
+      {% if meta %}
+      <ul class="wx-meta">
+        {% for key, value in meta.items() %}
+        <li><strong>{{key}}：</strong>{{value}}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </header>
+    <main class="wx-article">
+      {% if toc %}
+      <nav class="wx-toc">
+        <h2>目录</h2>
+        <ol>
+          {% for item in toc %}
+          <li class="level-{{item.level}}">
+            <a href="#{{item.id}}">{{item.text}}</a>
+          </li>
+          {% endfor %}
+        </ol>
+      </nav>
+      {% endif %}
+      {{content}}
+      {% if references %}
+      <section class="wx-reference">
+        <h3>资料来源</h3>
+        <ol>
+          {% for ref in references %}
+          <li><a href="{{ref.url}}" target="_blank" rel="noopener">{{ref.text}}</a></li>
+         {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
+

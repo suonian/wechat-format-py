@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wechat-format-py"
+version = "0.1.0"
+description = "跨平台 Markdown → 微信/自媒体 HTML 排版工具"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "suonian" }]
+keywords = ["wechat", "markdown", "publisher", "cli", "html", "wechat-official-account"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Topic :: Text Processing :: Markup :: HTML",
+  "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+  "markdown-it-py[linkify]>=3.0.0",
+  "mdit-py-plugins>=0.4.0",
+  "PyYAML>=6.0",
+  "beautifulsoup4>=4.12",
+  "typer[all]>=0.12.3",
+  "rich>=13.7.0",
+  "Jinja2>=3.1.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-name/wechat-format-py"
+Source = "https://github.com/your-name/wechat-format-py"
+Issues = "https://github.com/your-name/wechat-format-py/issues"
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=62.0"]
+images = ["Pillow>=10.0.0"]
+wechat = ["requests>=2.32.0"]
+
+[project.scripts]
+wechat-format-py = "wechat_format_py.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wechat_format_py"]
+
